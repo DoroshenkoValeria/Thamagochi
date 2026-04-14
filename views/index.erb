@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tamagotchi Game</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 Tamagotchi Game</h1>
+            <p class="subtitle">Take care of your digital pet!</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Pet Creation Section -->
+            <div id="createSection" class="section create-section">
+                <h2>Welcome to Tamagotchi!</h2>
+                <p>Give your pet a name to get started:</p>
+                <div class="input-group">
+                    <input type="text" id="petName" placeholder="Enter pet name..." value="Tamagotchi">
+                    <button onclick="createPet()" class="btn btn-primary">Create Pet</button>
+                </div>
+            </div>
+
+            <!-- Game Section -->
+            <div id="gameSection" class="section game-section" style="display: none;">
+                <!-- Pet Display -->
+                <div class="pet-display">
+                    <div class="pet-container">
+                        <div class="pet" id="petCharacter">
+                            <div class="pet-eyes">
+                                <div class="eye"></div>
+                                <div class="eye"></div>
+                            </div>
+                            <div class="pet-mouth" id="petMouth"></div>
+                        </div>
+                    </div>
+                    <h2 id="petName" class="pet-name">Tamagotchi</h2>
+                    <p id="healthStatus" class="health-status">Normal</p>
+                </div>
+
+                <!-- Stats Section -->
+                <div class="stats-section">
+                    <div class="stat">
+                        <span class="stat-label">🍖 Hunger</span>
+                        <div class="stat-bar">
+                            <div class="stat-bar-fill hunger-bar" id="hungerBar" style="width: 50%"></div>
+                        </div>
+                        <span class="stat-value" id="hungerValue">50/100</span>
+                    </div>
+
+                    <div class="stat">
+                        <span class="stat-label">⚡ Energy</span>
+                        <div class="stat-bar">
+                            <div class="stat-bar-fill energy-bar" id="energyBar" style="width: 75%"></div>
+                        </div>
+                        <span class="stat-value" id="energyValue">75/100</span>
+                    </div>
+
+                    <div class="stat">
+                        <span class="stat-label">😊 Mood</span>
+                        <div class="stat-bar">
+                            <div class="stat-bar-fill mood-bar" id="moodBar" style="width: 75%"></div>
+                        </div>
+                        <span class="stat-value" id="moodValue">75/100</span>
+                    </div>
+                </div>
+
+                <!-- Message Section -->
+                <div id="messageBox" class="message-box"></div>
+
+                <!-- Action Buttons -->
+                <div class="actions-section">
+                    <button onclick="feedPet()" class="btn btn-action btn-feed">
+                        <span class="emoji">🍖</span>
+                        <span>Feed</span>
+                    </button>
+                    <button onclick="playWithPet()" class="btn btn-action btn-play">
+                        <span class="emoji">🎮</span>
+                        <span>Play</span>
+                    </button>
+                    <button onclick="putToSleep()" class="btn btn-action btn-sleep">
+                        <span class="emoji">😴</span>
+                        <span>Sleep</span>
+                    </button>
+                </div>
+
+                <!-- Stats Counter -->
+                <div class="counter-section">
+                    <div class="counter">
+                        <span class="counter-label">Fed:</span>
+                        <span class="counter-value" id="fedCount">0</span>
+                    </div>
+                    <div class="counter">
+                        <span class="counter-label">Played:</span>
+                        <span class="counter-value" id="playedCount">0</span>
+                    </div>
+                    <div class="counter">
+                        <span class="counter-label">Slept:</span>
+                        <span class="counter-value" id="sleptCount">0</span>
+                    </div>
+                </div>
+
+                <!-- Reset Button -->
+                <button onclick="resetGame()" class="btn btn-secondary btn-reset">🔄 Reset Game</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/script.js"></script>
+</body>
+</html>
